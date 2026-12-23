@@ -1,0 +1,21 @@
+{
+  "valid": [
+    { "input": "6085551023", "expected": "6085551023" },
+    { "input": "(608) 555-1023", "expected": "6085551023" },
+    { "input": "608-555-1023", "expected": "6085551023" },
+    { "input": "608 555 10 23", "expected": "6085551023" }
+  ],
+  "boundary": [
+    { "input": "0000000000", "expected": "0000000000" },
+    { "input": "  ( 608 ) - 555 - 1023  ", "expected": "6085551023" },
+    { "input": "608555102", "error": "phone.length" },
+    { "input": "60855510234", "error": "phone.length" }
+  ],
+  "invalid": [
+    { "input": "", "error": "phone.empty" },
+    { "input": "() - ", "error": "phone.empty" },
+    { "input": "+7 (608) 555-10-23", "error": "phone.characters" },
+    { "input": "608.555.1023", "error": "phone.characters" },
+    { "input": "60855510AB", "error": "phone.characters" }
+  ]
+}
