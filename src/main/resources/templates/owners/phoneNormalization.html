@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'phones')}">
+
+<body>
+
+  <h2 th:text="#{phoneCheckTitle}">Phone check</h2>
+  <p th:text="#{phoneCheckHint}">Hint</p>
+
+  <div class="alert alert-success" th:if="${updatedCount != null}" th:text="#{phoneUpdated(${updatedCount})}"></div>
+  <div class="alert alert-danger" th:if="${notConfirmed}" th:text="#{phoneNotConfirmed}"></div>
+
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th th:text="#{phoneOwner}">Owner</th>
+          <th th:text="#{phoneOriginal}">Current number</th>
+          <th th:text="#{phoneProposed}">Proposed number</th>
+          <th th:text="#{phoneStatus}">Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="item : ${items}" th:classappend="${item.invalid} ? 'table-danger' : (${item.fixable} ? 'table-warning')">
+          <td><a th:href="@{/owners/{id}/edit(id=${item.ownerId})}" th:text="${item.ownerName}"></a></td>
+          <td th:text="${item.originalPhone}"></td>
+          <td th:text="${item.proposedPhone}"></td>
+          <td th:if="${item.invalid}" th:text="#{${item.errorCode}(${item.digitCount})}"></td>
+          <td th:unless="${item.invalid}" th:text="${item.fixable} ? #{phoneStatusFix} : #{phoneStatusOk}"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <form th:if="${!items.?[fixable].isEmpty()}" th:action="@{/owners/phones/normalization}" method="post">
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" id="confirm" name="confirm" value="true" required>
+      <label class="form-check-label" for="confirm" th:text="#{phoneConfirm(${items.?[fixable].size()})}">Confirm</label>
+    </div>
+    <button class="btn btn-primary" type="submit" th:text="#{phoneApply}">Apply</button>
+  </form>
+  <p th:if="${items.?[fixable].isEmpty()}" th:text="#{phoneNothing}">Nothing to fix</p>
+
+</body>
+
+</html>
